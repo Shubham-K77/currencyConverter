@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Convertio</title>
+    <link
+      rel="shortcut icon"
+      type="images/png"
+      href="./assets/currencyIcon.png"
+    />
+    <!-- Tailwind Css CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Mona Sans Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- FontAwesome-Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css"
+    />
+    <!-- Styling For Font -->
+    <style>
+      div {
+        font-family: "Mona Sans", sans-serif;
+        margin-top: 1.5rem;
+      }
+    </style>
+  </head>
+  <body
+    class="w-full min-h-screen bg-gray-200 flex justify-center items-center"
+  >
+    <div
+      id="mainContainer"
+      class="w-[95%] h-[85vh] lg:w-[30%] lg:h-[80vh] mb-2 bg-white rounded-xl flex flex-col justify-start items-center border-1 border-gray-300 shadow-md"
+    >
+      <div class="text-3xl text-black font-bold">Convertio</div>
+      <!-- Amount Input Field -->
+      <div
+        class="w-[85%] p-2 h-[14vh] flex flex-col justify-center items-start"
+      >
+        <label class="text-md font-semibold mb-2"> Amount </label>
+        <input
+          type="number"
+          class="border-1 border-gray-300 rounded-md h-[8vh] lg:h-[6.25vh] w-full p-2 focus:ring-2 focus:ring-green-400/90 focus:outline-none"
+          placeholder="Enter your amount"
+          id="amount"
+        />
+      </div>
+      <!-- From Input Field -->
+      <div
+        class="w-[75%] h-[10.5vh] flex flex-col justify-center items-start p-2"
+      >
+        <label class="text-md font-semibold mb-2"> From </label>
+        <select
+          class="w-[95%] h-[7.25vh] border-1 border-gray-300 rounded-md p-2"
+          id="from-currency-select"
+        ></select>
+      </div>
+      <!-- Exchange Button -->
+      <div
+        class="aspect-square w-[28%] h-[8vh] lg:w-[12%] lg:h-[6.75vh] bg-black rounded-md border-1 border-gray-300 flex justify-center items-center transition-all ease-in-out duration-150 hover:scale-105 hover:bg-gray-900/90 hover:cursor-pointer"
+        title="Exchange"
+        id="exchange-button"
+      >
+        <i
+          class="fa fa-exchange text-white text-xl font-semibold"
+          aria-hidden="true"
+        ></i>
+      </div>
+      <!-- To Input Field  -->
+      <div
+        class="w-[75%] h-[10.5vh] flex flex-col justify-center items-start p-2 mt-0 !mt-0 mb-2"
+      >
+        <label class="text-md font-semibold mb-2"> To </label>
+        <select
+          class="w-[95%] h-[7.25vh] border-1 border-gray-300 rounded-md p-2"
+          id="to-currency-select"
+        ></select>
+      </div>
+      <!-- Convert Button -->
+      <div
+        class="w-[85%] h-[10vh] lg:w-[45%] lg:h-[7.5vh] flex justify-center items-center bg-black hover:cursor-pointer transition-all ease-in-out duration-150 hover:scale-105 hover:bg-slate-900/90 rounded-md border-1 border-gray-300 mt-2"
+        id="convert-button"
+      >
+        <i
+          class="fa-solid fa-money-bill text-white font-semibold text-xl mr-2"
+        ></i>
+        <div class="text-lg text-white text-md font-semibold mt-0 !mt-0">
+          Convert
+        </div>
+      </div>
+      <!-- Converted Amount Display -->
+      <div
+        id="resultContainer"
+        class="w-[85%] h-[12vh] bg-gray-200/20 mb-2 rounded-md flex flex-col justify-center items-center hidden"
+      >
+        <div class="text-sm text-black mt-0 !mt-0 mb-1">Converted Amount</div>
+        <div class="w-full flex justify-center items-center mt-0 !mt-0">
+          <div
+            class="text-xl font-semibold text-black mr-2 mt-0 !mt-0"
+            id="resultBase"
+          >
+            $
+          </div>
+          <div
+            class="text-xl font-semibold text-black mt-0 !mt-0"
+            id="resultValue"
+          >
+            880.45
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Call the Js -->
+    <script src="./logic/index.js"></script>
+  </body>
+</html>
